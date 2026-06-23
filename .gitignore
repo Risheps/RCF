@@ -1,0 +1,13 @@
+node_modules
+dist
+build
+.env
+.env.production
+.env.local
+logs
+*.sqlite
+*.sqlite3
+database.sqlite
+.DS_Store
+coverage
+*.log

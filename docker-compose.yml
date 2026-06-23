@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: railway_admin
+      POSTGRES_PASSWORD: secure_password_123
+      POSTGRES_DB: railway_dashboard
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: always
+
+  app:
+    build: .
+    ports:
+      - "5001:5001"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgres://railway_admin:secure_password_123@db:5432/railway_dashboard
+      - JWT_SECRET=super_secret_production_key_987654321
+      - PORT=5001
+    depends_on:
+      - db
+    restart: always
+
+volumes:
+  pgdata:
