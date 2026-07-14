@@ -32,15 +32,21 @@ async function seed() {
   const adminHash = await bcrypt.hash('admin123', 10);
   const engineerHash = await bcrypt.hash('engineer123', 10);
   const supervisorHash = await bcrypt.hash('supervisor123', 10);
+  const headHash = await bcrypt.hash('head123', 10);
+  const managementHash = await bcrypt.hash('management123', 10);
   
   const adminRole = roles.find(r => r.name === 'Administrator');
   const peRole = roles.find(r => r.name === 'Production Engineer');
   const supervisorRole = roles.find(r => r.name === 'Shop Supervisor');
+  const headRole = roles.find(r => r.name === 'Department Head');
+  const managementRole = roles.find(r => r.name === 'Management');
   
   const users = await User.bulkCreate([
     { name: 'Admin User', username: 'admin', password_hash: adminHash, role_id: adminRole.id, must_change_password: false },
     { name: 'Prod Engineer 1', username: 'engineer', password_hash: engineerHash, role_id: peRole.id, must_change_password: false },
     { name: 'Shop Supervisor 1', username: 'supervisor', password_hash: supervisorHash, role_id: supervisorRole.id, must_change_password: false },
+    { name: 'Department Head 1', username: 'head', password_hash: headHash, role_id: headRole.id, must_change_password: false },
+    { name: 'Management User', username: 'management', password_hash: managementHash, role_id: managementRole.id, must_change_password: false },
   ]);
 
   console.log('Seeding Shops...');
