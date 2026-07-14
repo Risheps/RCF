@@ -11,3 +11,4 @@ database.sqlite
 .DS_Store
 coverage
 *.log
+.vercel

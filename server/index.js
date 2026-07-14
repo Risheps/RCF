@@ -112,4 +112,8 @@ async function startServer(retries = 5) {
   }
 }
 
-startServer();
+if (process.env.VERCEL) {
+  module.exports = app;
+} else {
+  startServer();
+}

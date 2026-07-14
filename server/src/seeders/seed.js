@@ -206,10 +206,16 @@ async function seed() {
   await EmployeeAttendance.bulkCreate(employeeAttendance);
 
   console.log('Seeding Complete!');
-  process.exit();
+  return true;
 }
 
-seed().catch(err => {
-  console.error('Seeding failed:', err);
-  process.exit(1);
-});
+if (require.main === module) {
+  seed().then(() => {
+    process.exit(0);
+  }).catch(err => {
+    console.error('Seeding failed:', err);
+    process.exit(1);
+  });
+}
+
+module.exports = { seed };

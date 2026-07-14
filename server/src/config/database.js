@@ -1,4 +1,7 @@
 const { Sequelize } = require('sequelize');
+require('sqlite3'); // Force Vercel bundler to include sqlite3
+require('pg');      // Force Vercel bundler to include pg
+require('pg-hstore'); // Force Vercel bundler to include pg-hstore
 
 let sequelize;
 
@@ -15,10 +18,10 @@ if (process.env.DATABASE_URL) {
     }
   });
 } else {
-  // Development: fallback to local SQLite file
+  // Development/Vercel Demo: fallback to local SQLite file or in-memory
   sequelize = new Sequelize({
     dialect: 'sqlite',
-    storage: './railway_dashboard.sqlite',
+    storage: process.env.VERCEL ? ':memory:' : './railway_dashboard.sqlite',
     logging: false
   });
 }
